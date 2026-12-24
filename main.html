@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Safe Player</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <!-- 1. Main Video Player -->
+    <div class="video-container">
+        <iframe
+            src="https://www.youtube.com/embed/{{ video_id }}?playsinline=1&rel=0"
+            allow="autoplay; fullscreen"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <!-- 2. Category Filter Buttons -->
+    <div class="category-container">
+        <a href="{{ url_for('home', category='all') }}"
+           class="category-btn {% if selected_category == 'all' %}active{% endif %}">
+           🌟 All
+        </a>
+        <a href="{{ url_for('home', category='education') }}"
+           class="category-btn {% if selected_category == 'education' %}active{% endif %}">
+           🎓 Education
+        </a>
+        <a href="{{ url_for('home', category='stories') }}"
+           class="category-btn {% if selected_category == 'stories' %}active{% endif %}">
+           📖 Stories
+        </a>
+        <a href="{{ url_for('home', category='movies') }}"
+           class="category-btn {% if selected_category == 'movies' %}active{% endif %}">
+           🎬 Movies
+        </a>
+    </div>
+
+    <!-- 3. List of Video Cards -->
+    <div class="video-list">
+        {% for video in videos %}
+            <a href="{{ url_for('watch', video_id=video.id, category=selected_category) }}"
+               class="video-card {% if video.id == video_id %}active{% endif %}">
+                <img src="https://img.youtube.com/vi/{{ video.id }}/mqdefault.jpg" alt="{{ video.title }}">
+                <span class="category-badge badge-{{ video.bucket|lower }}">{{ video.bucket }}</span>
+                <span class="video-title">{{ video.title }}</span>
+            </a>
+        {% endfor %}
+    </div>
+
+    <!-- 4. Back Button -->
+    <div class="back-btn-container">
+        <a href="{{ url_for('home', category=selected_category) }}" class="back-btn">⬅ Back to Videos</a>
+    </div>
+
+</body>
+</html>
